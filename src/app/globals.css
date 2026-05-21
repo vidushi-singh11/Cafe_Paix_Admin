@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  
+  /* Custom Admin Tokens */
+  --color-admin-bg: #12100E;
+  --color-admin-surface: rgba(35, 30, 28, 0.85);
+  --color-admin-primary: #D4A574;
+  --color-admin-accent: #E8A87C;
+  --color-admin-success: #66BB6A;
+  --color-admin-warning: #FFD54F;
+  --color-admin-danger: #EF5350;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --background: #FAF6F1;
+  --foreground: #12100E;
+  --card: #FFFFFF;
+  --card-foreground: #12100E;
+  --popover: #FFFFFF;
+  --popover-foreground: #12100E;
+  --primary: #6F4E37;
+  --primary-foreground: #FAF6F1;
+  --secondary: #F5F5F5;
+  --secondary-foreground: #6F4E37;
+  --muted: #F5F5F5;
+  --muted-foreground: #737373;
+  --accent: #C87941;
+  --accent-foreground: #FAF6F1;
+  --destructive: #C62828;
+  --border: #E5E5E5;
+  --input: #E5E5E5;
+  --ring: #6F4E37;
+  --radius: 0.75rem;
+}
+
+.dark, .admin-theme {
+  --background: #12100E;
+  --foreground: #FAF6F1;
+  --card: rgba(35, 30, 28, 0.85);
+  --card-foreground: #FAF6F1;
+  --popover: #1C1917;
+  --popover-foreground: #FAF6F1;
+  --primary: #D4A574;
+  --primary-foreground: #12100E;
+  --secondary: #231E1C;
+  --secondary-foreground: #D4A574;
+  --muted: #231E1C;
+  --muted-foreground: #A89B8D;
+  --accent: #E8A87C;
+  --accent-foreground: #12100E;
+  --destructive: #EF5350;
+  --border: rgba(212, 165, 116, 0.15);
+  --input: rgba(212, 165, 116, 0.15);
+  --ring: #D4A574;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.glass-morphic {
+  background: rgba(35, 30, 28, 0.75);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 165, 116, 0.15);
+}
+
+.glass-morphic-dark {
+  background: rgba(25, 22, 20, 0.75);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 165, 116, 0.1);
+}
