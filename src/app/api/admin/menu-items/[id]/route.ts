@@ -22,8 +22,19 @@ interface AddonInput {
   display_order?: number;
 }
 
-interface PatchBody {
-  item?: Record<string, unknown>;
+interface MenuItemPatchInput {
+  name?: unknown;
+  description?: unknown;
+  category_id?: unknown;
+  base_price?: unknown;
+  image_url?: unknown;
+  prep_time_minutes?: unknown;
+  is_available?: unknown;
+  display_order?: unknown;
+}
+
+interface PatchBody extends MenuItemPatchInput {
+  item?: MenuItemPatchInput;
   options?: OptionInput[];
   addons?: AddonInput[];
 }

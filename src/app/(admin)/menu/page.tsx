@@ -240,7 +240,10 @@ export default function MenuManagementPage() {
           />
         </div>
         <div className="w-full md:w-64">
-          <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+          <Select
+            value={categoryFilter}
+            onValueChange={(value) => setCategoryFilter(value ?? "all")}
+          >
             <SelectTrigger className="bg-secondary/30 border-white/10">
               <Filter className="w-4 h-4 mr-2 text-muted-foreground" />
               <SelectValue placeholder="Filter by category" />
@@ -369,7 +372,9 @@ export default function MenuManagementPage() {
                     <Label>Category</Label>
                     <Select
                       value={editState.category_id}
-                      onValueChange={(value) => setEditState((prev) => ({ ...prev, category_id: value }))}
+                      onValueChange={(value) =>
+                        setEditState((prev) => ({ ...prev, category_id: value ?? "" }))
+                      }
                     >
                       <SelectTrigger>
                         <SelectValue placeholder="Select category" />
